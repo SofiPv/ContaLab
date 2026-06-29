@@ -1,0 +1,23 @@
+{
+  "company": "Bruma Studio",
+  "period": "Enero 2026",
+  "note": "Datos ficticios usados para demostración del simulador ContaLab.",
+  "transactions": [
+    {
+      "date": "2026-01-03",
+      "description": "Aportación inicial de capital en bancos",
+      "entries": [
+        { "accountCode": "102", "debit": 85000, "credit": 0 },
+        { "accountCode": "301", "debit": 0, "credit": 85000 }
+      ]
+    },
+    {
+      "date": "2026-01-05",
+      "description": "Compra de inventario a crédito",
+      "entries": [
+        { "accountCode": "104", "debit": 28000, "credit": 0 },
+        { "accountCode": "201", "debit": 0, "credit": 28000 }
+      ]
+    }
+  ]
+}
