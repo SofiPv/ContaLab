@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ContaLab · Dashboard</title>
+  <meta name="description" content="Simulador de contabilidad financiera para generar asientos, cuentas T, balanza y estados financieros.">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Inicio ContaLab">
+      <img src="assets/img/logo.svg" alt="" aria-hidden="true">
+      <div>
+        <strong>ContaLab</strong>
+        <span>Simulador contable</span>
+      </div>
+    </a>
+    <nav class="site-nav" aria-label="Navegación principal">
+      <a class="nav-link" href="index.html">Dashboard</a>
+      <a class="nav-link" href="movimientos.html">Movimientos</a>
+      <a class="nav-link" href="reportes.html">Reportes</a>
+      <a class="nav-link" href="guia.html">Guía</a>
+    </nav>
+  </header>
+
+  <main class="page-shell">
+    <section class="hero-card">
+      <div class="hero-card__content">
+        <p class="eyebrow">Contabilidad financiera</p>
+        <h1>Convierte movimientos contables en reportes claros y verificables.</h1>
+        <p>
+          Registra asientos, valida que el debe y el haber cuadren, consulta cuentas T y genera una balanza de comprobación con estados financieros básicos.
+        </p>
+        <div class="hero-actions">
+          <a class="primary-button" href="movimientos.html">Registrar asiento</a>
+          <a class="secondary-button" href="reportes.html">Ver reportes</a>
+        </div>
+      </div>
+      <aside class="hero-card__panel" aria-label="Resumen del sistema">
+        <span>Motor contable</span>
+        <strong>Debe = Haber</strong>
+        <p>Validación automática de asientos y generación de resultados desde datos locales.</p>
+      </aside>
+    </section>
+
+    <section class="section-heading">
+      <div>
+        <p class="eyebrow">Resumen</p>
+        <h2>Indicadores principales</h2>
+      </div>
+      <div class="button-group">
+        <button class="ghost-button" type="button" data-action="reset-demo">Restaurar demo</button>
+        <button class="ghost-button" type="button" data-action="clear-workspace">Limpiar</button>
+      </div>
+    </section>
+
+    <section class="kpi-grid" id="kpi-grid" aria-live="polite"></section>
+
+    <section class="dashboard-grid">
+      <article class="content-card">
+        <div class="card-heading">
+          <div>
+            <p class="eyebrow">Actividad</p>
+            <h2>Últimos asientos</h2>
+          </div>
+          <a class="text-link" href="movimientos.html">Ver todos</a>
+        </div>
+        <div class="stack" id="recent-transactions"></div>
+      </article>
+
+      <article class="content-card">
+        <div class="card-heading">
+          <div>
+            <p class="eyebrow">Control</p>
+            <h2>Revisión rápida</h2>
+          </div>
+        </div>
+        <div class="stack" id="health-check"></div>
+      </article>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="src/app.mjs"></script>
+</body>
+</html>

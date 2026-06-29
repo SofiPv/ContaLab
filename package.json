@@ -1,0 +1,19 @@
+{
+  "name": "contalab",
+  "version": "1.0.0",
+  "description": "Simulador de contabilidad financiera para registrar asientos, validar partida doble y generar reportes básicos.",
+  "type": "module",
+  "scripts": {
+    "test": "node tests/accountingEngine.test.js",
+    "start": "npx serve ."
+  },
+  "keywords": [
+    "contabilidad",
+    "partida-doble",
+    "javascript",
+    "finanzas"
+  ],
+  "author": "SofiPv",
+  "license": "MIT",
+  "devDependencies": {}
+}

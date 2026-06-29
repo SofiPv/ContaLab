@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ContaLab · Reportes</title>
+  <meta name="description" content="Balanza de comprobación, cuentas T, estado de resultados y balance general en ContaLab.">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Inicio ContaLab">
+      <img src="assets/img/logo.svg" alt="" aria-hidden="true">
+      <div>
+        <strong>ContaLab</strong>
+        <span>Simulador contable</span>
+      </div>
+    </a>
+    <nav class="site-nav" aria-label="Navegación principal">
+      <a class="nav-link" href="index.html">Dashboard</a>
+      <a class="nav-link" href="movimientos.html">Movimientos</a>
+      <a class="nav-link" href="reportes.html">Reportes</a>
+      <a class="nav-link" href="guia.html">Guía</a>
+    </nav>
+  </header>
+
+  <main class="page-shell">
+    <section class="section-heading">
+      <div>
+        <p class="eyebrow">Reportes automáticos</p>
+        <h1>Estados financieros básicos</h1>
+        <p>Los reportes se recalculan desde los asientos guardados en el navegador.</p>
+      </div>
+      <div class="button-group">
+        <button class="ghost-button" type="button" data-action="reset-demo">Restaurar demo</button>
+        <button class="ghost-button" type="button" data-action="export-csv">Exportar CSV</button>
+      </div>
+    </section>
+
+    <section class="content-card">
+      <div class="card-heading">
+        <div>
+          <p class="eyebrow">Control de saldos</p>
+          <h2>Balanza de comprobación</h2>
+        </div>
+        <span id="trial-status" class="status-pill">Calculando</span>
+      </div>
+      <div class="table-shell">
+        <table aria-label="Balanza de comprobación">
+          <thead>
+            <tr>
+              <th>Código</th>
+              <th>Cuenta</th>
+              <th>Tipo</th>
+              <th>Debe acumulado</th>
+              <th>Haber acumulado</th>
+              <th>Saldo deudor</th>
+              <th>Saldo acreedor</th>
+            </tr>
+          </thead>
+          <tbody id="trial-balance-body"></tbody>
+          <tfoot id="trial-balance-foot"></tfoot>
+        </table>
+      </div>
+    </section>
+
+    <section class="reports-grid">
+      <article class="content-card">
+        <div class="card-heading">
+          <div>
+            <p class="eyebrow">Resultado</p>
+            <h2>Estado de resultados</h2>
+          </div>
+        </div>
+        <div class="statement" id="income-statement"></div>
+      </article>
+
+      <article class="content-card">
+        <div class="card-heading">
+          <div>
+            <p class="eyebrow">Situación financiera</p>
+            <h2>Balance general</h2>
+          </div>
+          <span id="balance-status" class="status-pill">Calculando</span>
+        </div>
+        <div class="statement" id="balance-sheet"></div>
+      </article>
+    </section>
+
+    <section class="content-card">
+      <div class="card-heading">
+        <div>
+          <p class="eyebrow">Mayor</p>
+          <h2>Cuentas T</h2>
+        </div>
+      </div>
+      <div class="ledger-grid" id="ledger-list"></div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="src/app.mjs"></script>
+</body>
+</html>

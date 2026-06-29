@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ContaLab · Movimientos</title>
+  <meta name="description" content="Registro y validación de asientos contables en ContaLab.">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Inicio ContaLab">
+      <img src="assets/img/logo.svg" alt="" aria-hidden="true">
+      <div>
+        <strong>ContaLab</strong>
+        <span>Simulador contable</span>
+      </div>
+    </a>
+    <nav class="site-nav" aria-label="Navegación principal">
+      <a class="nav-link" href="index.html">Dashboard</a>
+      <a class="nav-link" href="movimientos.html">Movimientos</a>
+      <a class="nav-link" href="reportes.html">Reportes</a>
+      <a class="nav-link" href="guia.html">Guía</a>
+    </nav>
+  </header>
+
+  <main class="page-shell two-column-layout">
+    <section class="content-card form-card">
+      <div class="card-heading">
+        <div>
+          <p class="eyebrow">Captura</p>
+          <h1>Nuevo asiento contable</h1>
+        </div>
+        <button class="ghost-button" type="button" data-action="load-example">Cargar ejemplo</button>
+      </div>
+
+      <form id="transaction-form" class="form-grid" autocomplete="off">
+        <label class="field">
+          <span>Fecha</span>
+          <input class="input" id="date" name="date" type="date" required>
+        </label>
+        <label class="field field-full">
+          <span>Descripción</span>
+          <input class="input" id="description" name="description" type="text" placeholder="Ej. Venta de mercancía al contado" required>
+        </label>
+
+        <div class="field-full">
+          <div class="form-subheading">
+            <div>
+              <h2>Detalle del asiento</h2>
+              <p>Agrega una línea por cada cuenta afectada. Una línea sólo debe tener debe o haber.</p>
+            </div>
+            <button class="secondary-button" type="button" data-action="add-entry-row">Agregar línea</button>
+          </div>
+          <div class="table-shell compact">
+            <table aria-label="Detalle del asiento contable">
+              <thead>
+                <tr>
+                  <th>Cuenta</th>
+                  <th>Debe</th>
+                  <th>Haber</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="entry-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="message" id="form-message" aria-live="polite"></div>
+        <button class="primary-button field-full" type="submit">Guardar asiento</button>
+      </form>
+    </section>
+
+    <section class="content-card">
+      <div class="card-heading">
+        <div>
+          <p class="eyebrow">Historial</p>
+          <h2>Movimientos guardados</h2>
+        </div>
+        <button class="ghost-button" type="button" data-action="export-csv">Exportar CSV</button>
+      </div>
+      <div class="stack" id="transaction-history"></div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="src/app.mjs"></script>
+</body>
+</html>

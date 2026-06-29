@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ContaLab · Guía</title>
+  <meta name="description" content="Guía rápida de uso del simulador contable ContaLab.">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Inicio ContaLab">
+      <img src="assets/img/logo.svg" alt="" aria-hidden="true">
+      <div>
+        <strong>ContaLab</strong>
+        <span>Simulador contable</span>
+      </div>
+    </a>
+    <nav class="site-nav" aria-label="Navegación principal">
+      <a class="nav-link" href="index.html">Dashboard</a>
+      <a class="nav-link" href="movimientos.html">Movimientos</a>
+      <a class="nav-link" href="reportes.html">Reportes</a>
+      <a class="nav-link" href="guia.html">Guía</a>
+    </nav>
+  </header>
+
+  <main class="page-shell">
+    <section class="hero-card guide-hero">
+      <div class="hero-card__content">
+        <p class="eyebrow">Guía rápida</p>
+        <h1>Reglas contables usadas por ContaLab.</h1>
+        <p>
+          Este simulador usa partida doble: cada asiento debe registrar cargos y abonos por el mismo importe. La información permanece en el navegador mediante localStorage.
+        </p>
+      </div>
+    </section>
+
+    <section class="guide-grid">
+      <article class="content-card guide-card">
+        <span>01</span>
+        <h2>Captura el asiento</h2>
+        <p>Indica fecha, descripción y las cuentas afectadas. Puedes agregar más líneas cuando una operación requiera más de dos cuentas.</p>
+      </article>
+      <article class="content-card guide-card">
+        <span>02</span>
+        <h2>Valida el cuadre</h2>
+        <p>El sistema revisa que ninguna línea tenga debe y haber simultáneamente, que no existan importes negativos y que el asiento cuadre.</p>
+      </article>
+      <article class="content-card guide-card">
+        <span>03</span>
+        <h2>Consulta reportes</h2>
+        <p>La balanza, las cuentas T, el estado de resultados y el balance general se actualizan automáticamente.</p>
+      </article>
+    </section>
+
+    <section class="content-card">
+      <div class="card-heading">
+        <div>
+          <p class="eyebrow">Catálogo base</p>
+          <h2>Cuentas incluidas</h2>
+        </div>
+      </div>
+      <div class="table-shell">
+        <table aria-label="Catálogo de cuentas">
+          <thead>
+            <tr>
+              <th>Código</th>
+              <th>Cuenta</th>
+              <th>Tipo</th>
+              <th>Naturaleza</th>
+            </tr>
+          </thead>
+          <tbody id="account-catalog"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="src/app.mjs"></script>
+</body>
+</html>
